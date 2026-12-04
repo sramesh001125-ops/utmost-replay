@@ -28,6 +28,10 @@ export default function Landing() {
           Replay saved simulation results for a 4 km corridor with mixed traffic and see which sensing
           setup actually helps.
         </p>
+        <p className="deep-tech">
+          Deep tech: software that controls physical infrastructure, with sensors, poles, drones and
+          signals, tested in simulation before any road is touched.
+        </p>
         <div className="actions">
           <a className="btn primary" href="#/lab">Open the lab</a>
           <a className="btn" href="#/built">How it was built with Kiro</a>

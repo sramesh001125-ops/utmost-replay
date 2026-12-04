@@ -81,6 +81,7 @@ export default function Selector({ rows }) {
   return (
     <section>
       <h1>The Selector</h1>
+      <p className="caption">Where the four sensing models are stitched together</p>
       <p className="lede">
         The controller trusts drone data while it is fresh. When drone data is older than the freshness
         limit, it switches to the pole network.

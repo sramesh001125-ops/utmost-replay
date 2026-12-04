@@ -69,6 +69,8 @@ main { padding-top: 1.2rem; }
 .logo { font-size: clamp(3rem, 16vw, 6rem); letter-spacing: .14em; margin: 0; color: var(--orange); text-shadow: 3px 3px 0 var(--green-soft); }
 .tagline { font-size: 1.2rem; font-weight: 600; margin: .5rem auto; max-width: 30ch; }
 .hero .lede { margin: .5rem auto 1.2rem; }
+.deep-tech { max-width: 60ch; margin: 0 auto 1.2rem; font-size: .95rem; }
+.caption { font-style: italic; color: var(--orange); font-weight: 600; margin: 0 0 .5rem; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
 
 .btn { display: inline-block; padding: .65rem 1.2rem; border-radius: 10px; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); text-decoration: none; font: inherit; font-weight: 700; cursor: pointer; }

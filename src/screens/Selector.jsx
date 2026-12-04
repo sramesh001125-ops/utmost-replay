@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SELECTOR_KEYS, BASELINE } from '../configs.js';
-import { getRow, fmt } from '../data.js';
+import { getRow, fmt, compare, signed, SAME_LABEL, NOISE_NOTE } from '../data.js';
 
 // Illustration only. These numbers shape the picture, they are not recorded data.
 const LOOP = 1200; // seconds shown on the timeline
@@ -151,6 +151,7 @@ export default function Selector({ rows }) {
                 <th scope="col">Level</th>
                 <th scope="col">Average delay (s)</th>
                 <th scope="col">Fixed-time (s)</th>
+                <th scope="col">Difference to fixed-time</th>
                 <th scope="col">Mean data age (s)</th>
                 <th scope="col">Drone share of time</th>
               </tr>
@@ -161,6 +162,10 @@ export default function Selector({ rows }) {
                   <th scope="row">{name}</th>
                   <td>{fmt(r.delay, 2)}</td>
                   <td>{fmt(b.delay, 2)}</td>
+                  <td className={`verdict ${compare(r.delay, b.delay).kind}`}>
+                    {signed(compare(r.delay, b.delay).d)} s:{' '}
+                    {{ same: SAME_LABEL, faster: '1 s or more faster', slower: '1 s or more slower' }[compare(r.delay, b.delay).kind]}
+                  </td>
                   <td>{fmt(r.stale, 2)}</td>
                   <td>{Math.round(r.drone_share * 100)}%</td>
                 </tr>
@@ -169,10 +174,9 @@ export default function Selector({ rows }) {
           </table>
         </div>
         <p className="legend">
-          Compare the three configs: the 600 s limit keeps using old drone data and is slower than
-          fixed-time. The 90 s limit is about level with fixed-time. The 90 s limit was chosen after seeing
-          the results.
+          The 90 s limit was chosen after seeing the results.
         </p>
+        <p className="legend">{NOISE_NOTE}</p>
       </div>
     </section>
   );

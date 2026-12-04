@@ -1,8 +1,14 @@
 import React from 'react';
-import { getRow, fmt } from '../data.js';
+import { getRow, fmt, compare, signed, SAME_LABEL, NOISE_NOTE } from '../data.js';
 
 export default function Findings({ rows }) {
   const g = (c, l, f = 'delay') => getRow(rows, c, l)[f];
+
+  const verdict = (c, l) => {
+    const x = compare(g(c, l), g('fixed', l));
+    const words = { same: SAME_LABEL, faster: '1 s or more faster', slower: '1 s or more slower' }[x.kind];
+    return `${l} ${signed(x.d)} s (${words})`;
+  };
 
   const items = [
     {
@@ -11,7 +17,7 @@ export default function Findings({ rows }) {
         g('drone x1 (M2)', 'busy'), 2
       )} s busy and ${fmt(g('drone x1 (M2)', 'heavy'), 2)} s heavy, against ${fmt(g('fixed', 'busy'), 2)} s and ${fmt(
         g('fixed', 'heavy'), 2
-      )} s for fixed-time.`,
+      )} s for fixed-time. Difference to fixed-time: ${verdict('drone x1 (M2)', 'busy')}; ${verdict('drone x1 (M2)', 'heavy')}.`,
     },
     {
       title: 'The pole network is the most accurate, but gives about the same delay as fixed-time.',
@@ -19,7 +25,7 @@ export default function Findings({ rows }) {
         g('pole network (M4)', 'heavy', 'est_err'), 2
       )} m² heavy, the lowest in the results. Delay: ${fmt(g('pole network (M4)', 'busy'), 2)} s and ${fmt(
         g('pole network (M4)', 'heavy'), 2
-      )} s, against ${fmt(g('fixed', 'busy'), 2)} s and ${fmt(g('fixed', 'heavy'), 2)} s.`,
+      )} s, against ${fmt(g('fixed', 'busy'), 2)} s and ${fmt(g('fixed', 'heavy'), 2)} s. Difference to fixed-time: ${verdict('pole network (M4)', 'busy')}; ${verdict('pole network (M4)', 'heavy')}.`,
     },
     {
       title: 'The 90 s limit was chosen after seeing the results.',
@@ -56,6 +62,7 @@ export default function Findings({ rows }) {
             </li>
           ))}
         </ol>
+        <p className="legend">{NOISE_NOTE}</p>
       </div>
     </section>
   );

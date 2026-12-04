@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CONFIGS, BASELINE } from '../configs.js';
-import { getRow, fmt, VEHICLE_FIELDS } from '../data.js';
+import { getRow, fmt, VEHICLE_FIELDS, compare, signed, SAME_LABEL, NOISE_NOTE } from '../data.js';
 
 const AXIS_MAX = 50; // seconds, fixed so busy and heavy are comparable
 
@@ -33,7 +33,7 @@ export default function Lab({ rows }) {
   const field = VEHICLE_FIELDS[vehicle].field;
   const base = getRow(rows, BASELINE, level)[field];
   const sel = getRow(rows, selected, level);
-  const selDiff = sel[field] - base;
+  const selCmp = compare(sel[field], base);
 
   return (
     <section>
@@ -78,14 +78,14 @@ export default function Lab({ rows }) {
           <strong>{CONFIGS.find((c) => c.key === selected).label}:</strong> {fmt(sel[field], 2)} s
           {selected === BASELINE
             ? ' (this is the baseline)'
-            : ` (${selDiff > 0 ? '+' : selDiff < 0 ? '-' : ''}${Math.abs(selDiff).toFixed(2)} s vs fixed-time)`}
+            : ` (${signed(selCmp.d)} s vs fixed-time${selCmp.kind === 'same' ? `: ${SAME_LABEL}` : ''})`}
         </p>
 
         <ul className="bars" aria-label="Average delay by config">
           {CONFIGS.map((c) => {
             const r = getRow(rows, c.key, level);
             const v = r[field];
-            const diff = v - base;
+            const cmp = compare(v, base);
             const isSel = c.key === selected;
             const isBase = c.key === BASELINE;
             return (
@@ -94,24 +94,27 @@ export default function Lab({ rows }) {
                   <span className="row-label">{c.label}</span>
                   <span className="track">
                     <span
-                      className={`fill ${isBase ? 'base' : v > base ? 'worse' : 'better'}`}
+                      className={`fill ${isBase ? 'base' : cmp.kind === 'slower' ? 'worse' : cmp.kind === 'faster' ? 'better' : 'same'}`}
                       style={{ width: `${(v / AXIS_MAX) * 100}%` }}
                     />
                     <span className="baseline" style={{ left: `${(base / AXIS_MAX) * 100}%` }} aria-hidden="true" />
                   </span>
                   <span className="row-val">
                     {fmt(v, 2)} s
-                    <small>{isBase ? 'baseline' : `${diff > 0 ? '+' : diff < 0 ? '-' : ''}${Math.abs(diff).toFixed(2)}`}</small>
+                    <small>{isBase ? 'baseline' : signed(cmp.d)}</small>
                   </span>
+                  {!isBase && cmp.kind === 'same' && <span className="row-note">{SAME_LABEL}</span>}
                 </button>
               </li>
             );
           })}
         </ul>
         <p className="legend">
-          <span className="key worse" /> slower than fixed-time <span className="key better" /> faster than
-          fixed-time <span className="key base" /> fixed-time. Axis 0 to {AXIS_MAX} s. n = {sel.n} per row.
+          <span className="key worse" /> 1 s or more slower than fixed-time <span className="key better" /> 1 s or
+          more faster <span className="key same" /> about the same (within run-to-run noise){' '}
+          <span className="key base" /> fixed-time. Axis 0 to {AXIS_MAX} s. n = {sel.n} per row.
         </p>
+        <p className="legend">{NOISE_NOTE}</p>
       </div>
 
       <div className="card">

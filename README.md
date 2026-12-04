@@ -4,7 +4,7 @@ A small web app that plays back saved traffic-simulation results for a 4 km urba
 
 Simulation, not field data. The results come from `public/results.json`. There is no backend and no database.
 
-## Run
+## Run locally
 
 ```
 npm install
@@ -18,3 +18,7 @@ npm run build
 ```
 
 The `dist/` folder can be hosted on any static host.
+
+## Licence
+
+MIT. See `LICENSE`.

@@ -14,3 +14,5 @@
 - [x] 12. README, steering file, banned-word script and hook (R7.1-7.3)
 - [x] 13a. Banned-word check passes; JSX syntax check passes
 - [ ] 13b. `npm install` and `npm run build`, confirm `dist/` (R7.4). Blocked: the sandbox has no access to the npm registry. Run on a networked machine or CI.
+- [x] 14. Noise rule (under 1.0 s = grey, labelled) on Lab, Selector, Findings; noise note text (R3.5, R3.6, R4.5, R5)
+- [x] 15. MIT LICENSE, `.kiro/` committed, README "Run locally" (R7.4, R7.5)

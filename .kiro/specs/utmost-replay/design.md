@@ -36,6 +36,9 @@ Confirmed meanings: `area_true` is area-based control using the true occupied ar
 - Chart: one horizontal bar per config, scale fixed at 0-50 s so both levels compare. A vertical baseline line marks the fixed-time value for the chosen vehicle view. Each row prints its value and the difference to baseline, so meaning does not depend on colour. The selected config has a thick outline.
 - Table: est_err (m2), stale (s), drone share, for the chosen level.
 
+## Noise rule
+`compare(value, baseline)` in `data.js` returns `same` when the absolute difference, rounded to 0.01 s, is under 1.0 s, otherwise `faster` or `slower`. Lab bars, the Selector results table and the Honest findings text all use it, so the rule lives in one place. `same` bars are neutral grey with a text label, green is for `faster` and orange for `slower`. The shared note text (`NOISE_NOTE`) sits under the chart legend and on the other two screens.
+
 ## Selector
 Three config buttons. For the chosen one, show recorded delay (busy and heavy), mean staleness and drone share from data. An SVG timeline plots drone data age against a freshness limit (600 s or 90 s). A cursor moves along it with `requestAnimationFrame`. When age is above the limit, the segment is shaded and the status chip reads "Pole network". For the outage config, an outage window stops drone refreshes. Timeline numbers (visit interval, outage window) are illustrative and labelled so. Pause button; reduced-motion users start paused.
 

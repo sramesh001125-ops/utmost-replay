@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check README and UI strings before commit",
+      "trigger": "PreToolUse",
+      "description": "Before a git commit, blocks it if README.md, index.html or src/ contain the words price, fee, charge or revenue.",
+      "matcher": "execute_bash",
+      "action": {
+        "type": "command",
+        "command": "f=utmost-replay/scripts/check-words.sh; [ -f \"$f\" ] || f=scripts/check-words.sh; bash \"$f\""
+      }
+    }
+  ]
+}
